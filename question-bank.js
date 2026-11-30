@@ -1,3 +1,22 @@
+// ---- Dropdown menu ----
+const dropdownBtn = document.querySelector('.dropdown-btn');
+dropdownBtn.addEventListener('click', toggleDropdown);
+
+function toggleDropdown() {
+    document.getElementById("myDropdown")
+        .parentElement.classList.toggle("show");
+}
+
+// Close dropdown when clicking elsewhere
+window.onclick = function(event) {
+    if (!event.target.matches('.dropdown-btn')) {
+        document.querySelectorAll('.dropdown.show')
+            .forEach(dropdown => dropdown.classList.remove('show'));
+    }
+};
+
+
+
 const BANK_KEY = "quizGardenQuestionBank";
 const API_URL = "https://quiz-generator.akiraevanson.workers.dev/";
 

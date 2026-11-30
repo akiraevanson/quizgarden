@@ -7,15 +7,26 @@
   <link rel="icon" type="image/png" href="assets/planticon.jpg">
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="daily-review.css">
+  <link rel="stylesheet" href="timer.css">
 </head>
 <body>
   <div class="review-bg" aria-hidden="true"></div>
   <main class="review-main">
     <nav class="review-nav">
       <a class="home" href="index.html">← Back to the garden</a>
-      <a class="home" href="game.html">Play Garden Match</a>
-      <a class="home" href="questions.html">Question Bank</a>
-      <a class="home" href="collection.html">My Collection</a>
+
+            <div class="dropdown">
+                <button class="dropdown-btn">
+                    Menu ▼
+                </button>
+
+                <div class="dropdown-content" id="myDropdown">
+                  <a href="game.html">QuizGarden</a>
+                  <a href="questions.html">Question Bank</a>
+                  <a href="collection.html">My Collection</a>
+                  <a href="focus.html">Focus Mode</a>
+                </div>
+            </div>
     </nav>
 
     <header class="review-header">

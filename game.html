@@ -13,12 +13,24 @@
 
 <body>
     <main>
+        
         <nav class="game-links">
             <a class="home" href="index.html">← Back to the garden</a>
-            <a class="home" href="daily-review.html">Daily Review</a>
-            <a class="home" href="collection.html">My Collection</a>
-            <a class="home" href="questions.html">Question Bank</a>
+
+            <div class="dropdown">
+                <button class="dropdown-btn">
+                    Menu ▼
+                </button>
+
+                <div class="dropdown-content" id="myDropdown">
+                    <a href="questions.html">Question Bank</a>
+                    <a href="collection.html">My Collection</a>
+                    <a href="focus.html">Focus Mode</a>
+                    <a href="daily-review.html">Daily Review</a>
+                </div>
+            </div>
         </nav>
+
         <section class="panel">
             <h1>QuizGarden</h1>
             <label for="notes">Paste your study notes</label>
@@ -124,12 +136,7 @@
         </section>
     </main>
 
-    <style>
-        .game-links { display:flex; flex-wrap:wrap; gap:14px; margin-bottom:12px; }
-        .save-set-controls { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
-        .save-set-controls input { min-width:180px; flex:1 1 180px; padding:9px; font:inherit; }
-        .save-set-controls button { padding:9px 12px; cursor:pointer; font:inherit; }
-    </style>
+
     <script src="game.js"></script>
 
 </body>

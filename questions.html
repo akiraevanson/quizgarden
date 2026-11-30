@@ -7,14 +7,26 @@
   <link rel="icon" type="image/png" href="assets/planticon.jpg">
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="timer.css">
   <link rel="stylesheet" href="question-bank.css">
 </head>
 <body>
   <main class="qb-main">
     <nav class="qb-nav-links">
       <a class="home" href="index.html">← Back to the garden</a>
-      <a class="home" href="daily-review.html">Daily Review</a>
-      <a class="home" href="collection.html">My Collection</a>
+
+            <div class="dropdown">
+                <button class="dropdown-btn">
+                    Menu ▼
+                </button>
+
+                <div class="dropdown-content" id="myDropdown">
+                  <a href="game.html">QuizGarden</a>
+                  <a href="collection.html">My Collection</a>
+                  <a href="focus.html">Focus Mode</a>
+                  <a href="daily-review.html">Daily Review</a>
+                </div>
+            </div>
     </nav>
 
     <header class="qb-header">

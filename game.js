@@ -74,7 +74,7 @@ const FLOWER=pix(["..pppp..",".ppyypp.",".ppyypp.","..pppp..","...GG...","..GGG.
 // ---- State ----
 const $=s=>document.querySelector(s);
 const character=$(".character"), map=$(".map");
-let x=64,y=100,speed=1,held_directions=[];
+let x=64,y=100,speed=1.05,held_directions=[];
 const LET=["A","B","C","D"], POT_X=[8,44,80,116], POT_Y=6, PLANT_X=[10,48,86,124];
 let game=null,pool=[],used=0,score=0,round=0;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -193,6 +193,27 @@ function checkHits(){
   }
 }
 
+
+// ---- Dropdown menu ----
+const dropdownBtn = document.querySelector('.dropdown-btn');
+dropdownBtn.addEventListener('click', toggleDropdown);
+
+function toggleDropdown() {
+    document.getElementById("myDropdown")
+        .parentElement.classList.toggle("show");
+}
+
+// Close dropdown when clicking elsewhere
+window.onclick = function(event) {
+    if (!event.target.matches('.dropdown-btn')) {
+        document.querySelectorAll('.dropdown.show')
+            .forEach(dropdown => dropdown.classList.remove('show'));
+    }
+};
+
+
+
+
 // ---- Movement (loop, plus game checks) ----
 const directions={up:"up",down:"down",left:"left",right:"right"};
 const keys={ArrowUp:"up",w:"up",ArrowLeft:"left",a:"left",ArrowRight:"right",d:"right",ArrowDown:"down",s:"down"};
@@ -238,6 +259,7 @@ document.addEventListener("keyup",e=>{
   const i=held_directions.indexOf(keys[e.key]);
   if(i>-1)held_directions.splice(i,1);
 });
+
 
 // ---- Question generation ----
 async function generate(){

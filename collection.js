@@ -1,3 +1,22 @@
+// ---- Dropdown menu ----
+const dropdownBtn = document.querySelector('.dropdown-btn');
+dropdownBtn.addEventListener('click', toggleDropdown);
+
+function toggleDropdown() {
+    document.getElementById("myDropdown")
+        .parentElement.classList.toggle("show");
+}
+
+// Close dropdown when clicking elsewhere
+window.onclick = function(event) {
+    if (!event.target.matches('.dropdown-btn')) {
+        document.querySelectorAll('.dropdown.show')
+            .forEach(dropdown => dropdown.classList.remove('show'));
+    }
+};
+
+
+
 const PERFORMANCE_KEY = "quizGardenPerformance";
 const DAILY_GOAL = 10;
 const MILESTONE_SIZE = 10;
