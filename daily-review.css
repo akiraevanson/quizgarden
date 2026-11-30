@@ -16,7 +16,14 @@ body { background:var(--bg); color:var(--ink); font-family:"Pixelify Sans",syste
 
 .review-main { position:relative; z-index:1; width:min(1080px,calc(100% - 28px)); margin:0 auto; padding:20px 0 48px; }
 
-.review-nav { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:18px; align-items:center; justify-content:center; }
+.review-nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-bottom:18px;
+  align-items:center;
+  justify-content:center;
+}
 
 .home {
    display:inline-block;

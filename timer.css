@@ -15,7 +15,21 @@ body{background:var(--bg);color:var(--ink);font-family:"Pixelify Sans",system-ui
              linear-gradient(rgba(5,18,11,.9),rgba(5,18,11,.95)),
              url("assets/map.png") 0 0/260px}
 
-main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:18px 16px 56px}
+main{
+   position:relative;
+   z-index:1;
+   max-width:1080px;
+   margin:0 auto;
+   padding:18px 16px 56px
+}
+.fnav {
+   display:flex;
+   flex-wrap:wrap;
+   gap:16px;
+   margin-bottom:18px;
+   align-items:center;
+   justify-content:center;
+}
 
 .home {
   display:inline-block;
