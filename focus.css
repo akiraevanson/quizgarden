@@ -1,4 +1,4 @@
-/* Focus Mode. Loads after timer.css and reuses its colours, cards, plant scene and buttons. */
+/* Focus Mode (timer + focus, one page). Loads after timer.css and reuses its colours, cards, dial, plant scene and buttons. */
 
 .goalcard{margin-bottom:22px}
 .goalcard label{display:block;margin-bottom:8px}
@@ -6,21 +6,17 @@
 .goalcard .sub{margin-top:8px}
 
 .fgrid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
-.side{display:grid;gap:22px}
+.stack{display:grid;gap:22px;align-content:start;min-width:0}
+.stack .presets{margin-top:0}
 
 /* session card */
 .goalline{margin:0 0 12px;color:var(--mute)}
 .goalline b{color:var(--ink)}
-.ftime{margin-top:0}
 .plantinfo{padding-top:14px}
-.ftime{text-align:center;font-size:clamp(3rem,10vw,4.6rem);margin-bottom:6px}
-.lenrow{margin-top:14px;display:grid;gap:12px;justify-items:center}
-.lenrow[hidden]{display:none}
-.chips{justify-content:center}
 .sessionfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
 .sessionfoot .stat{margin:0}
 
-/* small choice buttons (scene, sound, quick lengths) */
+/* small choice buttons (scene, sound) */
 .choices{display:flex;flex-wrap:wrap;gap:6px}
 .choices button{padding:7px 12px;background:var(--panel2);color:var(--mute);border:3px solid var(--edge);font-weight:700;font-size:1rem;cursor:pointer}
 .choices button:hover:not(:disabled){border-color:var(--leaf);color:var(--ink)}
@@ -32,6 +28,7 @@
 .quiet[aria-pressed="true"]{color:#07140d;background:var(--leaf);border-color:var(--leaf)}
 .quiet[hidden]{display:none}
 .controls button[data-confirm="1"]{border-color:var(--pink);color:#fff}
+.controls button{min-width:104px}
 
 /* tasks */
 .taskform{margin-top:14px}
@@ -89,11 +86,16 @@
 .scene[data-env="minimal"] .plant{bottom:12%}
 
 /* distraction-free view */
-.calm .hide-calm{display:none}
-.calm .fgrid{grid-template-columns:minmax(0,640px);justify-content:center}
-.calm h1{text-align:center}
+.calm .hide-calm{display:none; margin: 20px;}
+.calm .fgrid{grid-template-columns:minmax(0,640px);justify-content:center; margin: 20px;}
+.calm h1{text-align:center; margin-bottom:28px}
 
-@media (max-width:880px){.fgrid{grid-template-columns:minmax(0,1fr)}.calm .fgrid{grid-template-columns:minmax(0,1fr)}}
+/* one column on small screens: timer, plant, steps, presets, space */
+@media (max-width:880px){
+  .fgrid,.calm .fgrid{grid-template-columns:minmax(0,1fr);}
+  .stack{display:contents}
+  .dialcard{order:1}.plantcard{order:2}.taskcard{order:3}.presets{order:4}.spacecard{order:5}
+}
 @media (prefers-reduced-motion:reduce){
   .scene[data-env="rain"]::before,.scene[data-env="rain"]::after{animation:none}
 }

@@ -79,3 +79,155 @@ if(!calm){
   addEventListener("mousemove",e=>{const mx=e.clientX/innerWidth-.5,my=e.clientY/innerHeight-.5;
     layers.forEach(l=>{const d=+l.dataset.depth;l.style.translate=`${mx*d}px ${my*d}px`})});
 }
+
+
+// ---------- Dashboard review summary ----------
+(() => {
+  const REVIEW_KEY = "quizGardenPerformance";
+  const DAILY_GOAL_KEY = "qg_daily_goal";
+
+  const $ = id => document.getElementById(id);
+
+  const safeArray = value => {
+    try {
+      const parsed = JSON.parse(value || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  };
+
+  const dateKey = d => [
+    d.getFullYear(),
+    String(d.getMonth() + 1).padStart(2, "0"),
+    String(d.getDate()).padStart(2, "0")
+  ].join("-");
+
+  const today = dateKey(new Date());
+  const log = safeArray(localStorage.getItem(REVIEW_KEY));
+
+  const goal = Math.max(
+    1,
+    Math.min(200, Number(localStorage.getItem(DAILY_GOAL_KEY)) || 20)
+  );
+
+  // Individual question records from Daily Review
+  const todayRows = log.filter(r =>
+    r && r.date && r.date.slice(0, 10) === today && r.question
+  );
+
+  const reviewed = todayRows.length;
+  const firstTry = todayRows.filter(r => Number(r.attempts) === 1).length;
+  const accuracy = reviewed
+    ? Math.round((firstTry / reviewed) * 100)
+    : 0;
+
+  // Update daily progress
+  const pct = Math.min(100, Math.round((reviewed / goal) * 100));
+
+  $("reviewDate").textContent = new Date().toLocaleDateString(
+    undefined,
+    { month: "short", day: "numeric" }
+  );
+
+  $("reviewCount").textContent = `${Math.min(reviewed, goal)} / ${goal}`;
+  $("reviewPercent").textContent = `${pct}%`;
+  $("reviewFill").style.width = pct + "%";
+
+  $("reviewBar").setAttribute("aria-valuemax", goal);
+  $("reviewBar").setAttribute("aria-valuenow", Math.min(reviewed, goal));
+
+  $("dashReviewed").textContent = reviewed;
+
+  $("reviewMessage").textContent =
+    reviewed >= goal
+      ? "Daily goal reached. Lovely work — take a well-earned break!"
+      : reviewed
+        ? `${goal - reviewed} more question${goal - reviewed === 1 ? "" : "s"} to reach today's goal.`
+        : "Your daily review progress will appear here once you start reviewing questions.";
+
+  // Group performance by subject
+  const topics = new Map();
+
+  log.forEach(r => {
+    if (!r || !r.question) return;
+
+    const subject = String(r.subject || "").trim();
+    const topic = subject && subject.toLowerCase() !== "uncategorized"
+      ? subject
+      : String(r.setTitle || "Uncategorized").trim();
+
+    const key = topic || "Uncategorized";
+    const t = topics.get(key) || { firstTry: 0, total: 0 };
+
+    t.total++;
+
+    if (Number(r.attempts) === 1) {
+      t.firstTry++;
+    }
+
+    topics.set(key, t);
+  });
+
+  const ranked = [...topics.entries()]
+    .filter(([, v]) => v.total >= 3)
+    .map(([name, v]) => ({
+      name,
+      accuracy: v.firstTry / v.total,
+      total: v.total
+    }))
+    .sort((a, b) => a.accuracy - b.accuracy);
+
+  const weak = ranked
+    .filter(t => t.accuracy < 0.7)
+    .slice(0, 3);
+
+  const strong = ranked
+    .filter(t => t.accuracy >= 0.8)
+    .sort((a, b) => b.accuracy - a.accuracy)
+    .slice(0, 3);
+
+  const fill = (id, arr, empty) => {
+    const ul = $(id);
+    ul.textContent = "";
+
+    if (!arr.length) {
+      const li = document.createElement("li");
+      li.textContent = empty;
+      ul.appendChild(li);
+      return;
+    }
+
+    arr.forEach(t => {
+      const li = document.createElement("li");
+      li.textContent = `${t.name} · ${Math.round(t.accuracy * 100)}%`;
+      ul.appendChild(li);
+    });
+  };
+
+  fill(
+    "strongTopics",
+    strong,
+    "Keep reviewing to discover your strongest topics."
+  );
+
+  fill(
+    "weakTopics",
+    weak,
+    "No weak topics identified yet."
+  );
+
+  $("practiceSummary").textContent = weak.length
+    ? `Start with ${weak[0].name} (${Math.round(weak[0].accuracy * 100)}% first-try accuracy). A short targeted review can help strengthen it.`
+    : "Once a topic has at least three reviewed questions, we'll identify where another practice round could help.";
+
+  // Update plant collection count
+  try {
+    const plants = JSON.parse(localStorage.getItem("qg_plants") || "[]");
+    $("dashPlants").textContent = Array.isArray(plants)
+      ? plants.length
+      : 0;
+  } catch (_) {
+    $("dashPlants").textContent = "0";
+  }
+})();
