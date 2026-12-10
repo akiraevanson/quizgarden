@@ -1,6 +1,6 @@
 # QuizGarden
 
-Developed with VScode and Gemini AI.
+Developed with VScode. Uses Gemini AI within the application.
 
 An All-In-One study companion that groups all your favourite apps and necessities into one, simple to use website with a gardening theme.
 
