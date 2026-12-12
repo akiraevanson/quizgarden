@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>QuizGarden</title>
+
+  <link rel="icon" type="image/png" href="assets/planticon.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hub.css">
+</head>
+
+<body>
+  <div class="layer sun" data-depth="26" aria-hidden="true"></div>
+  <img class="layer cloud c1" data-depth="16" data-s="cloud" alt="">
+  <img class="layer cloud c2" data-depth="10" data-s="cloud" alt="">
+  <img class="layer cloud c3" data-depth="20" data-s="cloud" alt="">
+
+  <header class="hero">
+    <img class="logo" data-s="sprout" alt="">
+    <h1 id="title" aria-label="QuizGarden">QuizGarden</h1>
+    <p class="tag">Study tools that grow with you</p>
+  </header>
+
+  <nav class="menu" aria-label="Main menu">
+    <a class="card" style="--i:0;--c:#17dfea" href="game.html"><img data-s="pot" alt=""><h2>QuizGarden</h2><p>Match the correct plant to the pots.</p><span class="go">Open ▸</span></a>
+    <a class="card" style="--i:1;--c:#f2c14e" href="questions.html"><img data-s="notebook" alt=""><h2>Question Bank</h2><p>Turn your notes into questions.</p><span class="go">Open ▸</span></a>
+    <a class="card" style="--i:3;--c:#5cc46a" href="focus.html"><img data-s="sprout" alt=""><h2>Focus Mode</h2><p>Grow a plant while you stay focused.</p><span class="go">Open ▸</span></a>
+    <a class="card" style="--i:4;--c:#9fa7e4" href="collection.html"><img data-s="flower" alt=""><h2>My Collection</h2><p>See every plant you've grown.</p><span class="go">Open ▸</span></a>
+    <a class="card" style="--i:5;--c:#ff6b6b" href="daily-review.html"><img data-s="calendar" alt=""><h2>Daily Review</h2><p>Review your progress and adjust your study plan.</p><span class="go">Open ▸</span></a>
+  </nav>
+
+
+  <section class="dashboard" aria-labelledby="dashboardTitle">
+    <div class="dashboard-head">
+      <div><p class="eyebrow">YOUR STUDY SNAPSHOT</p><h2 id="dashboardTitle">A little progress goes a long way</h2></div>
+      <span class="dash-leaf" aria-hidden="true">✿</span>
+    </div>
+    <div class="dash-grid">
+      <article class="dash-panel daily-panel">
+        <div class="panel-title"><h3>Daily Review</h3><span id="reviewDate"></span></div>
+        <div class="progress-copy"><strong id="reviewCount">0 / 20</strong><span id="reviewPercent">0%</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Daily review progress" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="reviewBar"><span id="reviewFill"></span></div>
+        <p id="reviewMessage" class="dash-note">Your daily review progress will appear here once you start reviewing questions.</p>
+      </article>
+      <article class="dash-panel">
+        <div class="panel-title"><h3>Topic Garden</h3><span class="tiny-icon">❦</span></div>
+        <div class="topic-columns">
+          <div><h4 class="strong-heading">Growing strong</h4><ul id="strongTopics" class="topic-list"><li>Not enough review data yet.</li></ul></div>
+          <div><h4 class="weak-heading">Needs water</h4><ul id="weakTopics" class="topic-list"><li>Review a few topics to see recommendations.</li></ul></div>
+        </div>
+      </article>
+      <article class="dash-panel practice-panel">
+        <div class="panel-title"><h3>What to practice</h3><span class="tiny-icon">✎</span></div>
+        <p id="practiceSummary" class="dash-note">As you complete reviews, QuizGarden will suggest topics that could use another round of practice.</p>
+        <a href="game.html" class="practice-link">Visit the Garden <span>→</span></a>
+      </article>
+      <article class="dash-panel stats-panel">
+        <div class="stat-item"><span>Plants grown</span><strong id="dashPlants">0</strong></div>
+        <div class="stat-item"><span>Questions reviewed today</span><strong id="dashReviewed">0</strong></div>
+      </article>
+    </div>
+    <p class="dashboard-foot">Your progress stays in this browser. Topic insights appear as you complete questions in QuizGarden.</p>
+  </section>
+
+
+  <footer class="ground" id="ground">
+    <div class="radish" aria-hidden="true"></div>
+    <div class="bubble" aria-hidden="true">Pick a tool and let's grow something!</div>
+  </footer>
+
+  <script src="hub.js"></script>
+</body>
+</html>

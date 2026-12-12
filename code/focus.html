@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Focus Mode | QuizGarden</title>
+
+  <link rel="icon" type="image/png" href="assets/planticon.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="timer.css">
+  <link rel="stylesheet" href="focus.css">
+</head>
+
+<body>
+  <div class="bg" id="bg" aria-hidden="true"></div>
+
+  <main id="fmain">
+    <nav class="fnav">
+      <a class="home" href="index.html">← Back to the garden</a>
+
+              <div class="dropdown">
+                  <button class="dropdown-btn">
+                      Menu ▼
+                  </button>
+
+                  <div class="dropdown-content" id="myDropdown">
+                    <a href="game.html">QuizGarden</a>
+                    <a href="questions.html">Question Bank</a>
+                    <a href="collection.html">My Collection</a>
+                    <a href="daily-review.html">Daily Review</a>
+                  </div>
+              </div>
+    </nav>
+
+    <h1>Focus Mode</h1>
+    <p class="lede hide-calm">Pick one small thing, set your own focus and break lengths, and watch your plant grow while you stay with it. If you step away, the plant waits for you.</p>
+
+    <section class="card goalcard hide-calm" aria-labelledby="goalL">
+      <label id="goalL" for="goal"><b>What would you like to accomplish?</b></label>
+      <input id="goal" type="text" maxlength="80" placeholder="Example: finish Chapter 4 notes" autocomplete="off">
+      <p class="sub">One step at a time. You've got this.</p>
+    </section>
+
+    <section class="card goalcard hide-calm" aria-labelledby="taskH">
+          <h2 id="taskH">Small steps</h2>
+          <p class="sub">Break it into pieces you can finish.</p>
+          <form class="taskform saverow" id="taskform">
+            <input id="taskin" type="text" maxlength="80" placeholder="Add a step" aria-label="New step" autocomplete="off">
+            <button type="submit" class="primary">Add</button>
+          </form>
+          <ul class="tasks" id="tasks"></ul>
+          <div class="taskfoot">
+            <span id="taskcount"></span>
+            <button type="button" class="quiet" id="clearDone" hidden>Clear finished</button>
+          </div>
+          <p id="taskmsg" role="status" aria-live="polite"></p>
+        </section>
+
+    <div class="grid fgrid">
+      <div class="stack stackA">
+        <section class="card dialcard" id="dialcard" data-phase="focus" aria-label="Timer">
+          <div class="tabs" role="group" aria-label="Choose which length to set">
+            <button type="button" data-phase="focus" aria-pressed="true">Focus</button>
+            <button type="button" data-phase="short" aria-pressed="false">Break</button>
+            <button type="button" data-phase="long" aria-pressed="false">Long break</button>
+          </div>
+
+          <div class="dialwrap">
+            <svg id="dial" viewBox="0 0 300 300" role="presentation">
+              <circle class="face" cx="150" cy="150" r="144"/>
+              <g id="ticks"></g>
+              <circle class="track" cx="150" cy="150" r="112"/>
+              <circle class="arc" id="arc" cx="150" cy="150" r="112" transform="rotate(-90 150 150)"/>
+              <g id="handle" tabindex="0" role="slider" aria-label="Focus length in minutes" aria-valuemin="1" aria-valuemax="90" aria-valuenow="25" aria-valuetext="25 minutes">
+                <circle class="hring" r="19"/>
+                <circle class="hdot" r="7"/>
+              </g>
+            </svg>
+            <div class="center">
+              <div class="phase" id="phaseLabel">Focus</div>
+              <div class="time" id="time" role="timer" aria-live="off">25:00</div>
+              <div class="hint" id="hint">Drag the ring to set minutes</div>
+            </div>
+          </div>
+
+          <div class="stepper" id="stepper">
+            <button type="button" id="minus" aria-label="One minute less">−</button>
+            <output id="minsOut">25 min</output>
+            <button type="button" id="plus" aria-label="One minute more">+</button>
+          </div>
+
+          <div class="controls">
+            <button type="button" class="primary" id="start">Start</button>
+            <button type="button" id="end" disabled>End early</button>
+            <button type="button" id="skip">Skip</button>
+          </div>
+
+          <div class="cycle">
+            <div class="dots" id="dots" aria-hidden="true"></div>
+            <span id="cycleLabel">Session 1 of 4</span>
+          </div>
+
+          <div class="opts hide-calm">
+            <div class="every">
+              <span id="everyLabel">Sessions before a long break</span>
+              <div class="mini" role="group" aria-labelledby="everyLabel">
+                <button type="button" id="everyMinus" aria-label="Fewer sessions">−</button>
+                <output id="everyOut">4</output>
+                <button type="button" id="everyPlus" aria-label="More sessions">+</button>
+              </div>
+            </div>
+            <label class="switch"><input type="checkbox" id="autoStart"><span>Start the next part automatically</span></label>
+            <label class="switch"><input type="checkbox" id="awayBox"><span>Pause my plant when I leave this page</span></label>
+            <label class="switch"><input type="checkbox" id="chimeBox"><span>Play a soft chime when time is up</span></label>
+          </div>
+          </div>
+        </section>
+
+        <section class="card presets hide-calm" aria-labelledby="presetsH">
+          <h2 id="presetsH">Presets</h2>
+          <p class="sub">Tap one to load it. Format: focus / break / long break, minutes.</p>
+          <ul class="plist" id="plist"></ul>
+          <form class="saveform" id="saveform">
+            <label for="pname">Save your current settings as a preset</label>
+            <div class="saverow">
+              <input id="pname" type="text" maxlength="20" placeholder="Name it (optional)" autocomplete="off">
+              <button type="submit" class="primary">Save preset</button>
+            </div>
+            <p id="pmsg" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+
+      <div class="stack stackB">
+        <section class="card plantcard" aria-label="Your plant">
+          <p class="goalline" id="goalline" hidden>Working on: <b id="goaltext"></b></p>
+
+          <div class="scene" id="scene" data-env="garden">
+            <div class="glow" id="glow"></div>
+            <div class="ground"></div>
+            <img class="plant" id="plant" alt="">
+          </div>
+
+          <div class="plantinfo">
+            <div class="stagerow"><span id="stage">Seed</span><span class="pct" id="pct">0%</span></div>
+            <div class="pbar" aria-hidden="true"><i id="pfill"></i></div>
+            <p id="msg" role="status" aria-live="polite">Press Start to plant your seed.</p>
+          </div>
+
+          <div class="sessionfoot">
+            <p class="stat">Plants grown: <b id="count">0</b></p>
+            <button type="button" class="quiet" id="calmBtn" aria-pressed="false">Distraction-free view</button>
+          </div>
+        </section>
+
+        <section class="card spacecard hide-calm" aria-labelledby="spaceH">
+          <h2 id="spaceH">Your space</h2>
+
+          <div class="grp" role="group" aria-labelledby="envL">
+            <span class="glabel" id="envL">Scene</span>
+            <div class="choices" id="envs">
+              <button type="button" data-env="garden" aria-pressed="true">Garden</button>
+              <button type="button" data-env="night" aria-pressed="false">Night</button>
+              <button type="button" data-env="rain" aria-pressed="false">Rain</button>
+              <button type="button" data-env="minimal" aria-pressed="false">Minimal</button>
+            </div>
+          </div>
+
+          <div class="grp" role="group" aria-labelledby="sndL">
+            <span class="glabel" id="sndL">Ambient sound</span>
+            <div class="choices" id="sounds">
+              <button type="button" data-sound="off" aria-pressed="true">Off</button>
+              <button type="button" data-sound="rain" aria-pressed="false">Rain</button>
+              <button type="button" data-sound="wind" aria-pressed="false">Wind</button>
+              <button type="button" data-sound="hum" aria-pressed="false">Soft hum</button>
+            </div>
+          </div>
+
+          <div class="grp">
+            <label class="glabel" for="vol">Sound level</label>
+            <input id="vol" type="range" min="0" max="100" step="5" value="40">
+          </div>
+
+        </section>
+      </div>
+    </div>
+  </main>
+
+<script src="focus.js"></script>
+</body>
+</html>
